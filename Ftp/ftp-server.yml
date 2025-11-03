@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  ftp:
+    image: stilliard/pure-ftpd
+    container_name: ftp-server
+    restart: always
+    ports:
+      - "21:21"
+      - "30000-30009:30000-30009"
+    environment:
+      - PUBLICHOST=localhost
+      - FTP_USER_NAME=one
+      - FTP_USER_PASS=password123
+      - FTP_USER_HOME=/home/one
+    volumes:
+      - ./one:/home/one
